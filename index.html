@@ -417,7 +417,7 @@ $('test').onclick=()=>{cfg=S.set;unlock();prime();beep(660);beep(660,.13,.4);bee
 // ---------- running
 let R=null,wl=null,raf=0;
 async function awake(on){try{if(on){if(!navigator.wakeLock)throw 0;const l=await navigator.wakeLock.request('screen');if(R)wl=l;else l.release()}else{const l=wl;wl=null;await l?.release()}}catch{if(on&&R&&!R.warned&&!document.hidden){R.warned=true;toast("Your screen may turn off here. Set your phone's auto-lock to longer.")}}}
-const now=()=>performance.now()/1000,elapsed=()=>R.paused?R.t:R.t+now()-R.from;
+const now=()=>performance.now()/1000,elapsed=()=>R.paused?R.t:R.t+(now()-R.from);
 function begin(p,set,t=0,did=[],spent=0){cfg={...set};R={plan:p,set:cfg,...segments(p,set),t,from:now(),paused:false,cur:-1,sec:0,halfd:false,did:new Set(did),spent};
   unlock();prime();$('run').hidden=false;$('nav').inert=true;document.querySelectorAll('main').forEach(m=>m.inert=true);$('preBar').inert=true;
   $('skip').hidden=$('prev').hidden=false;$('pause').textContent='Pause';$('end').hidden=false;awake(true);tick();cancelAnimationFrame(raf);loop()}
