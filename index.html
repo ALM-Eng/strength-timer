@@ -28,7 +28,7 @@ main{max-width:620px;margin:auto;padding-bottom:calc(150px + var(--safe-b))}
 .go{background:var(--red);color:#fff;border-radius:12px;font-weight:600;font-size:18px;min-height:56px;padding:0 22px;flex:1}
 .alt{background:var(--soft);border-radius:12px;font-weight:600;min-height:56px;padding:0 20px}
 .fig{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;--fb:var(--bg);--ac:light-dark(#cc1f1a,#ff7b74)}
-.fig circle{fill:currentColor;stroke:var(--fb);stroke-width:2}.fig .to{stroke-width:15}.fig .lb{stroke-width:8.5}.fig .ha{stroke-width:13;stroke:var(--fb)}.fig .far{stroke:color-mix(in srgb,currentColor 48%,var(--fb))}.fig .fl{stroke-width:2;opacity:.35}.fig .px{stroke:var(--ac);stroke-width:4}.fig .db{stroke:var(--ac);stroke-width:4}.fig .dw{stroke:var(--ac);stroke-width:7}
+.fig circle{fill:currentColor;stroke:var(--fb);stroke-width:2}.fig .to{stroke-width:15}.fig .lb{stroke-width:8.5}.fig .ha{stroke-width:13;stroke:var(--fb)}.fig .far{stroke:color-mix(in srgb,currentColor 48%,var(--fb))}.fig .fl{stroke-width:2;opacity:.35}.fig .mt{stroke-width:2;opacity:.45}.fig .ba{stroke:var(--ac);stroke-width:22}.fig .bh{stroke:var(--fb);stroke-width:27}.fig .px{stroke:var(--ac);stroke-width:4}.fig .db{stroke:var(--ac);stroke-width:4}.fig .dw{stroke:var(--ac);stroke-width:7}
 .th{width:76px;height:64px;flex:none}.ex .e{display:flex;align-items:center;gap:12px}.ex .e>span:last-child{flex:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -57,6 +57,9 @@ label.row{cursor:pointer}
 .seg button{border-radius:9px;font-weight:600}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .hint{color:var(--dim);font-size:14px;margin:4px 0 0}
 .lnk{color:var(--link);font-weight:600;padding:0}
+.eq{padding-bottom:10px;border-bottom:1px solid var(--line)}.eq>b{font-size:17px;font-weight:600}
+#kits{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#kits button{border-radius:22px;padding:0 16px 0 12px;font-weight:500;display:flex;align-items:center;gap:7px;border:1px solid light-dark(#8a8a8a,#777)}
+#kits button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#kits svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .focus{margin:18px 0 6px;font-size:17px}
 #set h2{font-size:26px;margin:30px 0 4px}
 </style>
@@ -70,18 +73,18 @@ label.row{cursor:pointer}
   </section>
   <div class="pad">
     <div id="resume" class="row" hidden><span><b>Unfinished workout</b><small id="resumeTxt"></small></span><button class="lnk" id="resumeGo">Resume</button></div>
-    <label class="f focus">Exercises to include<select id="focus"><option value="All">All</option><option value="Upper body">Arms and upper body</option><option>Legs</option><option>Core</option><option>Full body</option></select></label>
+    <label class="f focus">Exercises to include<select id="focus"><option value="All">All</option><option value="Upper body">Arms and upper body</option><option>Back</option><option>Legs</option><option>Core</option><option>Full body</option></select></label>
+    <div class="eq"><b id="eqL">Equipment to use</b><div id="kits" role="group" aria-labelledby="eqL"></div><p class="hint" id="eqN" role="status"></p></div>
     <div id="steps"></div>
     <div class="seg" role="group" aria-label="Order of sets"><button id="oStraight">Straight sets</button><button id="oCircuit">Circuit</button></div>
     <p class="hint" id="oHint"></p>
     <h2>Options</h2>
-    <label class="row"><span><b>No-kit exercises only</b><small>Leaves out anything needing equipment</small></span><input type="checkbox" class="sw" id="nokit"></label>
     <label class="row"><span><b>Voice</b><small>Exercise names, rest and what's next</small></span><input type="checkbox" class="sw" id="voice"></label>
     <label class="row"><span><b>Halfway calls</b><small>Two quick beeps and a voice, mid-interval and mid-workout</small></span><input type="checkbox" class="sw" id="half"></label>
     <label class="row"><span><b>Beeps</b><small>3-2-1 countdown and change of interval</small></span><input type="checkbox" class="sw" id="beeps"></label>
     <label class="row"><span><b>Sound on silent</b><small>Plays even with the silent switch on. May pause music from other apps</small></span><input type="checkbox" class="sw" id="silent"></label>
     <button class="lnk" id="test">Test sound</button>
-    <p class="hint">Version 6</p>
+    <p class="hint">Version 7</p>
   </div>
 </main>
 
@@ -176,7 +179,7 @@ dialog::backdrop{background:#000a}dialog h2{font-size:28px;margin-bottom:12px}
 <dialog id="dEx"><form id="fEx"><h2 id="fT">Add exercise</h2>
   <label class="f">Name<input id="fName" required maxlength="50" autocomplete="off"></label>
   <label class="f">Area<select id="fArea"></select></label>
-  <label class="f">Kit needed (leave blank if none)<input id="fKit" maxlength="30" autocomplete="off" placeholder="Dumbbells"></label>
+  <label class="f">Equipment needed (leave blank if none)<input id="fKit" maxlength="30" autocomplete="off" placeholder="Dumbbells"></label>
   <label class="f">Guide picture<select id="fPic"></select></label><div id="fF" class="gf"></div>
   <label class="f">Reminder shown while you do it (optional)<input id="fTip" maxlength="90" autocomplete="off"></label>
   <label class="row"><span><b>One side at a time</b><small>Voice says swap sides at halfway</small></span><input type="checkbox" class="sw" id="fSides"></label>
@@ -187,7 +190,7 @@ dialog::backdrop{background:#000a}dialog h2{font-size:28px;margin-bottom:12px}
 <script>
 {
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const AREAS=['Legs','Upper body','Core','Full body'];
+const AREAS=['Legs','Upper body','Back','Core','Full body'];
 // name | area | kit | one side at a time | tip
 // Add new ones at the end only: saved catalogues refer to these by position.
 const START=`Squats|Legs|||Sit back, chest up, heels down
@@ -206,8 +209,8 @@ Incline press-ups|Upper body|Sturdy bench||Hands raised, body straight
 Diamond press-ups|Upper body|||Hands close, elbows tucked in
 Pike press-ups|Upper body|||Hips high, lower your head between your hands
 Tricep dips|Upper body|Sturdy bench||Shoulders down, elbows point back
-Prone Y raises|Upper body|||Face down, thumbs up, lift from the shoulder blades
-Bent-over rows|Upper body|Dumbbells||Flat back, pull to your hips
+Prone Y raises|Back|||Face down, thumbs up, lift from the shoulder blades
+Bent-over rows|Back|Dumbbells||Flat back, pull to your hips
 Shoulder press|Upper body|Dumbbells||Brace your middle, press straight up
 Bicep curls|Upper body|Dumbbells||Elbows still, lower slowly
 Floor press|Upper body|Dumbbells||Lie on your back, elbows at 45 degrees
@@ -225,8 +228,31 @@ Bear crawl hold|Full body|||Knees just off the floor, back flat
 Inchworms|Full body|||Walk hands out to a plank and back
 Burpees|Full body|||Step back in place of jumping if you need to
 Squat to press|Full body|Dumbbells||Use your legs to drive the weight up
-Bulgarian split squats|Legs|Sturdy bench|1|Back foot up on the bench, drop straight down`.split('\n').map((l,i)=>{const[name,area,kit,s,tip]=l.split('|');return{id:'s'+i,name,area,kit,sides:!!s,tip}});
-const DEF={focus:'All',len:20,work:40,rest:20,sets:3,order:'straight',nokit:false,voice:true,half:true,beeps:true,silent:true};
+Bulgarian split squats|Legs|Sturdy bench|1|Back foot up on the bench, drop straight down
+Lateral raises|Upper body|Dumbbells||Lift out to shoulder height, lower slowly
+Butterfly press|Upper body|Dumbbells||On your back, arms wide, then squeeze together above your chest
+Single-arm rows|Back|Dumbbell|1|Free hand on your thigh, pull to your hip
+Reverse flies|Back|Dumbbells||Bend forward, flat back, lift out to the sides
+Renegade rows|Back|Dumbbells||Plank on the dumbbells, row one side then the other
+Reverse snow angels|Back|||Face down, arms off the floor, sweep hips to overhead
+Back extensions|Back|||Face down, lift your chest, feet stay down
+Dumbbell pullovers|Back|Dumbbell||Lie on your back, lower the weight behind your head
+Good mornings|Back|||Hands by your head, hinge at the hips, flat back
+Ball slams|Full body|Medicine ball||Reach tall, then slam it down with your whole body
+Medicine ball thrusters|Full body|Medicine ball||Squat, then drive up and press overhead
+Medicine ball twists|Core|Medicine ball||Lean back, turn from the ribs
+Medicine ball press-ups|Upper body|Medicine ball||Both hands on the ball, body straight
+Wood chops|Core|Medicine ball|1|High on one side to low on the other
+Medicine ball lunges|Legs|Medicine ball||Ball at your chest, alternate legs
+Medicine ball sit-ups|Core|Medicine ball||Reach the ball overhead, then sit up tall
+Medicine ball rows|Back|Medicine ball||Bend forward, flat back, pull the ball to your ribs
+Hammer curls|Upper body|Dumbbells||Palms face each other, elbows still
+Donkey kicks|Legs||1|On all fours, knee bent, push your heel to the ceiling`.split('\n').map((l,i)=>{const[name,area,kit,s,tip]=l.split('|');return{id:'s'+i,name,area,kit,sides:!!s,tip}});
+// Turns whatever was typed as kit into the names used by the equipment picker.
+const NONE='No equipment';
+function kitOf(e){const l=(e.kit||'').split(/,|\+|&|\/|\band\b/i).map(x=>x.trim()).filter(x=>x&&!/^(none|no|no kit|n\/?a|bodyweight)$/i.test(x)).map(x=>/dumb+el/i.test(x)?'Dumbbells':/med(icine)?[ -]?ball|slam ball/i.test(x)?'Medicine ball':/\b(bench|step|chair|box)\b/i.test(x)?'Bench or step':x[0].toUpperCase()+x.slice(1).toLowerCase().replace(/s$/,''));return l.length?[...new Set(l)]:[NONE]}
+const kits=c=>{const a=new Set([NONE,'Dumbbells','Medicine ball','Bench or step']);c.forEach(e=>kitOf(e).forEach(k=>a.add(k)));return[...a]};
+const DEF={focus:'All',len:20,work:40,rest:20,sets:3,order:'straight',off:[],voice:true,half:true,beeps:true,silent:true};
 const STEPS=[['len','Workout length','To the nearest exercise',5,120,5,v=>v+' min'],['work','Work','Each set',10,300,5,v=>v+' s'],['rest','Rest','Between sets',0,300,5,v=>v+' s'],['sets','Sets','Per exercise',1,10,1,v=>v]];
 
 // ---------- saving: this device straight away, plus the owner's private store when hosted on Claude
@@ -234,7 +260,10 @@ const KEY='strength-timer-v1',AK=KEY+'-active';
 const load=(k)=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let S={at:0,cat:START.map(e=>({...e})),set:{...DEF},known:START.length},doc=null,tm,busy=false,again=false;
-const take=d=>{if(d&&Array.isArray(d.cat)&&d.set)S={at:d.at||0,cat:[...d.cat,...START.slice(d.known||35).filter(n=>!d.cat.some(e=>e.id===n.id||e.name.toLowerCase()===n.name.toLowerCase()))].map(e=>({...e})),set:{...DEF,...d.set},known:START.length}};
+const take=d=>{if(!d||!Array.isArray(d.cat)||!d.set)return;const had=d.known||35,{nokit,...set}=d.set;
+  const cat=[...d.cat,...START.slice(had).filter(n=>!d.cat.some(e=>e.id===n.id||e.name.toLowerCase()===n.name.toLowerCase()))].map(e=>({...e}));
+  if(had<53)for(const e of cat)if((e.id==='s16'||e.id==='s17')&&e.area==='Upper body')e.area='Back'; // these two moved when Back became its own area
+  S={at:d.at||0,cat,set:{...DEF,...set,off:set.off||(nokit?kits(cat).filter(k=>k!==NONE):[])},known:START.length}};
 take(load(KEY));
 async function push(){if(!doc)return;if(busy){again=true;return}busy=true;try{await doc.set(JSON.parse(JSON.stringify(S)))}catch{}busy=false;if(again){again=false;push()}}
 function save(){S.at=Date.now();put(KEY,S);clearTimeout(tm);tm=setTimeout(push,600)}
@@ -286,20 +315,40 @@ s31:{p:['80,101,78|122,135|122,135|54,130|54,130'],f:[[3,7]]},
 s32:{p:['46,80,126|98,136|98,136|50,133|50,133',PU],f:[[9,3],[2,7]]},
 s33:{p:['60,70,0|66,-14|66,-14|58,123|62,123','50,109,58|96,130|96,130|62,133|62,133',PU],f:[[6,9],[9,3],[2,7]]},
 s34:{p:['84,108,28|117,60|117,60|98,133|102,133','100,79.1,0|104,-5|104,-5|98,133|102,133'],d:1},
-s35:{p:['98,85,3|104,81|104,81|118,133|54,103','98,107,6|104,103|104,103|118,133|54,103'],fr:[-9,1],x:'<path d="M24 109H64M32 109V137M56 109V137"/>'}};
+s35:{p:['98,85,3|104,81|104,81|118,133|54,103','98,107,6|104,103|104,103|118,133|54,103'],fr:[-9,1],x:'<path d="M24 109H64M32 109V137M56 109V137"/>'},
+s36:{p:['100,79.1,0|80,76|120,76|92,133|108,133','100,79.1,0|46,38|154,38|92,133|108,133'],w:[14,7],f:[[0,3]],front:1,as:1,d:1},
+s37:{p:['100,79.1,0|46,40|154,40|92,133|108,133','100,79.1,0|91,52|109,52|92,133|108,133'],w:[14,7],f:[[0,3]],front:1,d:1,mat:1},
+s38:{p:['84,84,70|124,110|111,103|106,133|76,133','84,84,70|106,84|111,103|106,133|76,133'],d:1},
+s39:{p:['100,84,0|91,104|109,104|88,133|112,133','100,84,0|48,50|152,50|88,133|112,133'],w:[14,7],f:[[0,3]],front:1,d:1,n:180,tl:22},
+s40:{p:['100.3,110.5,68.7|142,133|142,133|50,130|50,130','100.3,110.5,68.7|126,108|142,133|50,130|50,130'],f:[[2,7]],d:1},
+s41:{p:['100,79.1,0|74,75|126,75|92,133|108,133','100,79.1,0|45,35|155,35|92,133|108,133','100,79.1,0|72,-4|128,-4|92,133|108,133'],w:[14,7],f:[[0,3]],front:1,as:1,mat:1},
+s42:{p:['95,131,90|152,124|152,124|34,131|34,131','95,131,68|150,104|150,104|34,131|34,131'],f:[[-7,3]],as:1},
+s43:{p:['110,129,-90|66,87|66,87|145,133|145,133','110,129,-90|27,113|27,113|145,133|145,133'],d:1},
+s44:{p:['100,79.1,0|106,24|106,24|98,133|102,133','84,84,72|137,62|137,62|98,133|102,133']},
+s45:{p:['100,79.1,0|110,-5|110,-5|98,133|102,133','80,106,48|131,122|131,122|98,133|102,133'],b:1},
+s46:{p:['84,108,28|120,64|120,64|98,133|102,133','100,79.1,0|106,-5|106,-5|98,133|102,133'],b:1},
+s47:{p:['92,128,-35|110,98|110,98|138,122|138,122','92,128,-35|78,126|78,126|138,122|138,122'],b:1},
+s48:{p:['107,99,56|142,116|142,116|61,130|61,130','111,112.5,70.7|142,116|142,116|61,130|61,130'],f:[[2,7]],x:'<path class="ba" d="M142 127h.01"/>'},
+s49:{p:['100,82,0|124,6|124,6|80,133|120,133','100,96,0|74,88|74,88|76,133|124,133'],w:[14,7],f:[[0,3]],front:1,b:1},
+s50:{p:['100,79.1,0|118,56|118,56|98,133|102,133','100,104,4|121,80|121,80|122,133|68,130'],b:1},
+s51:{p:['105,128,-90|24,116|24,116|140,133|140,133','105,128,-12|128,62|128,62|140,133|140,133'],b:1},
+s52:{p:['84,84,70|126,110|126,110|98,133|102,133','84,84,70|114,88|114,88|98,133|102,133'],b:1},
+s53:{p:['100,79.1,0|105,77|105,77|98,133|102,133','100,79.1,0|120,44|120,44|98,133|102,133'],d:1,tw:75},
+s54:{p:[BIRD,'80,108,73|122,136|122,136|57,80|53,135'],f:[[-7,1]]}};
 for(const k in FIG){const F=FIG[k];F.q=F.p.map(s=>s.split('|').map(v=>v.split(',').map(Number)));
-  F.top=Math.floor(Math.min(...F.q.flatMap(([h,...m])=>[...m.map(v=>v[1]-9),h[1]-61*Math.cos(h[2]*Math.PI/180)-13])));F.box=w=>`viewBox="0 ${F.top} ${w} ${144-F.top}"`}
+  F.top=Math.floor(Math.min(...F.q.flatMap(([h,...m])=>[...m.map(v=>v[1]-9),h[1]-61*Math.cos(h[2]*Math.PI/180)-13])));if(F.mat)F.top=-26;F.box=w=>`viewBox="0 ${F.top} ${w} ${144-F.top}"`}
 const mixP=(a,b,t)=>a.map((v,i)=>v.map((n,j)=>n+(b[i][j]-n)*t));
 function joint(a,b,l,s){let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;const m=Math.min(d,l*2-.05);dx/=d;dy/=d;const h=Math.sqrt(l*l-m*m/4);return`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${(a[0]+dx*m/2+dy*h*s).toFixed(1)} ${(a[1]+dy*m/2-dx*h*s).toFixed(1)}L${(a[0]+dx*m).toFixed(1)} ${(a[1]+dy*m).toFixed(1)}`}
 function body(F,k){ // k = position along the poses, e.g. 0.5 is halfway from first to second
   const i=Math.min(Math.floor(k),F.q.length-1),j=Math.min(i+1,F.q.length-1),u=k-i,[h,L,R,l,r]=mixP(F.q[i],F.q[j],u),fs=F.f||[[10,3]],fa=fs[Math.min(i,fs.length-1)],fb=fs[Math.min(j,fs.length-1)],f=[fa[0]+(fb[0]-fa[0])*u,fa[1]+(fb[1]-fa[1])*u];
-  const A=h[2]*Math.PI/180,sh=[h[0]+44*Math.sin(A),h[1]-44*Math.cos(A)],N=F.n===undefined?A:F.n*Math.PI/180,hd=[sh[0]+17*Math.sin(N),sh[1]-17*Math.cos(N)],[sw,hw]=F.w||[0,0];
+  const A=h[2]*Math.PI/180,tl=F.tl||44,sh=[h[0]+tl*Math.sin(A),h[1]-tl*Math.cos(A)],N=F.n===undefined?A:F.n*Math.PI/180,hd=[sh[0]+17*Math.sin(N),sh[1]-17*Math.cos(N)],[sw,hw]=F.w||[0,0];
   const as=F.as||-1,arm=(x,H,s)=>joint([sh[0]+x,sh[1]],H,21,s),leg=(x,T,s,v=f)=>joint([h[0]+x,h[1]],T,27,s)+`l${v[0].toFixed(1)} ${v[1].toFixed(1)}`;
   const aL=arm(-sw,L,as),aR=arm(sw,R,F.front?-as:as),lL=leg(-hw,l,F.front?-1:1),lR=leg(hw,r,1,F.fr);
-  const db=H=>`<path class="db" d="M${H[0]-7} ${H[1]}h14"/><path class="dw" d="M${H[0]-8} ${H[1]-5}v10M${H[0]+8} ${H[1]-5}v10"/>`;
+  const w=(F.tw||0)*k*Math.PI/180,cx=Math.cos(w),sy=Math.sin(w),pt=(H,a,b)=>`${(H[0]+a*cx-b*sy).toFixed(1)} ${(H[1]+a*sy+b*cx).toFixed(1)}`; // tw turns the dumbbell as it lifts
+  const db=H=>`<path class="db" d="M${pt(H,-7,0)}L${pt(H,7,0)}"/><path class="dw" d="M${pt(H,-8,-5)}L${pt(H,-8,5)}M${pt(H,8,-5)}L${pt(H,8,5)}"/>`;
   const far=F.front?'':' far';
-  return`<path class="fl" d="M4 139H196"/><g class="px">${F.x||''}</g><path class="lb${far}" d="${lR}"/><path class="lb${far}" d="${aR}"/>${F.d&&F.front?db(R):''}`+
-  `<path class="to" d="M${h[0]} ${h[1]}L${sh[0]} ${sh[1]}"/>${F.front?`<path class="lb" d="M${sh[0]-sw} ${sh[1]}h${2*sw}M${h[0]-hw} ${h[1]}h${2*hw}"/>`:''}`+
+  return`${F.mat?'<path class="mt" d="M66 -22H134V142H66Z"/>':'<path class="fl" d="M4 139H196"/>'}<g class="px">${F.x||''}</g><path class="lb${far}" d="${lR}"/><path class="lb${far}" d="${aR}"/>${F.d&&F.front?db(R):''}`+
+  `<path class="to" d="M${h[0]} ${h[1]}L${sh[0]} ${sh[1]}"/>${F.front?`<path class="lb" d="M${sh[0]-sw} ${sh[1]}h${2*sw}M${h[0]-hw} ${h[1]}h${2*hw}"/>`:''}${F.b?`<path class="bh" d="M${L[0]} ${L[1]}h.01"/><path class="ba" d="M${L[0]} ${L[1]}h.01"/>`:''}`+
   `${far?`<path class="ha" d="${lL}"/>`:''}<path class="lb" d="${lL}"/>${far?`<path class="ha" d="${aL}"/>`:''}<path class="lb" d="${aL}"/><circle cx="${hd[0]}" cy="${hd[1]}" r="11"/>${F.d?db(L):''}`}
 const figOf=e=>FIG[e.pic??e.id]||null;
 const still=(e,c='')=>{const F=figOf(e);return F?`<svg class="fig ${c}" ${F.box(200)} aria-hidden="true">${body(F,F.q.length-1)}</svg>`:`<span class="fig nofig ${c}"></span>`};
@@ -312,7 +361,7 @@ function animate(el,e){const F=e&&figOf(e);el.hidden=!F;if(!F)return;const n=F.q
 
 // ---------- planning
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const pool=()=>S.cat.filter(e=>(S.set.focus==='All'||e.area===S.set.focus)&&(!S.set.nokit||!e.kit));
+const pool=()=>S.cat.filter(e=>(S.set.focus==='All'||e.area===S.set.focus)&&kitOf(e).every(k=>!S.set.off.includes(k)));
 const count=()=>{const s=S.set;return Math.max(1,Math.round((s.len*60+s.rest)/(s.sets*(s.work+s.rest))))};
 const total=(n,s=S.set)=>n*s.sets*(s.work+s.rest)-s.rest;
 function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -341,7 +390,9 @@ function draw(){const s=S.set,n=count();
     let h='';for(let i=0;i<n*s.sets;i++)h+=`<i style="flex:${s.work}"></i>`+(s.rest&&i<n*s.sets-1?`<i class="r" style="flex:${s.rest}"></i>`:'');$('hStrip').innerHTML=h;$('hStrip').style.gap=n*s.sets>50?0:'1px';
     $('oStraight').setAttribute('aria-pressed',s.order!=='circuit');$('oCircuit').setAttribute('aria-pressed',s.order==='circuit');
     $('oHint').textContent=s.order==='circuit'?'One set of everything, then round again.':'All sets of one exercise, then on to the next.';
-    for(const k of['nokit','voice','half','beeps','silent'])$(k).checked=s[k];
+    $('kits').innerHTML=kits(S.cat).map(k=>{const on=!s.off.includes(k);return`<button data-kit="${esc(k)}" aria-pressed="${on}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${on?'M2 8.5l4 4 8-9':'M8 3v10M3 8h10'}"/></svg>${esc(k)}</button>`}).join('');
+    const m=pool().length;$('eqN').textContent=m?`${m} exercise${m>1?'s':''} to pick from${m<n?', so some will repeat':''}.`:'No exercises match. Choose more equipment or another area.';
+    for(const k of['voice','half','beeps','silent'])$(k).checked=s[k];
     const a=load(AK),ok=a&&a.plan&&Date.now()-a.at<36e5*3;$('resume').hidden=!ok;if(ok)$('resumeTxt').textContent=mmss(segments(a.plan,a.set).end-a.t)+' left';
   }
   if(view==='pre'){
@@ -362,8 +413,9 @@ document.querySelectorAll('nav [data-v]').forEach(b=>b.onclick=()=>show(b.datase
 $('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[k,,,lo,hi,st]=STEPS.find(x=>x[0]===b.dataset.k);S.set[k]=Math.min(hi,Math.max(lo,S.set[k]+st*b.dataset.d));save();draw()};
 $('focus').onchange=e=>{S.set.focus=e.target.value;save();draw()};
 $('oStraight').onclick=()=>{S.set.order='straight';save();draw()};$('oCircuit').onclick=()=>{S.set.order='circuit';save();draw()};
-for(const k of['nokit','voice','half','beeps','silent'])$(k).onchange=e=>{S.set[k]=e.target.checked;save()};
-$('build').onclick=()=>{plan=pick(count());if(!plan.length)return toast(!S.cat.length?'Your catalogue is empty. Add an exercise first.':S.set.nokit?'No exercises match. Choose another area or turn off "No-kit exercises only".':'No exercises in that area yet. Choose another or add one.');show('pre')};
+$('kits').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.kit,o=S.set.off;S.set.off=o.includes(k)?o.filter(x=>x!==k):[...o,k];save();draw();[...$('kits').children].find(x=>x.dataset.kit===k)?.focus()};
+for(const k of['voice','half','beeps','silent'])$(k).onchange=e=>{S.set[k]=e.target.checked;save()};
+$('build').onclick=()=>{plan=pick(count());if(!plan.length)return toast(!S.cat.length?'Your catalogue is empty. Add an exercise first.':'No exercises match. Choose more equipment or another area.');show('pre')};
 $('back').onclick=()=>show('set');
 $('shuffle').onclick=()=>{plan=pick(count());draw();scrollTo(0,0)};
 $('plan').onclick=e=>{const q=e.target.closest('[data-g]');if(q)return guide(plan[+q.dataset.g]);const b=e.target.closest('[data-swap]');if(!b)return;const i=+b.dataset.swap,o=pool().filter(x=>!plan.some(p=>p.id===x.id));if(!o.length)return toast('No other exercises left to swap in.');plan[i]=o[Math.floor(Math.random()*o.length)];draw();document.querySelector(`[data-swap="${i}"]`).focus()};
@@ -458,7 +510,7 @@ function finish(early){R.spent+=stretch();R.done=true;R.when=new Date();put(AK,n
 
 // ---------- summary photo, 1080 x 1350: the tallest shape Strava and Instagram show without cropping
 function sketch(c,e,x,y,w,h){const F=figOf(e);if(!F)return;const H=144-F.top,k=Math.min(w/200,h/H);c.save();c.translate(x+(w-200*k)/2,y+(h-H*k)/2-F.top*k);c.scale(k,k);c.lineCap=c.lineJoin='round';
-  const st={to:['#171717',15],lb:['#171717',8.5],ha:['#fff',13],far:['#999',8.5],px:['#cc1f1a',4],db:['#cc1f1a',4],dw:['#cc1f1a',7]};
+  const st={to:['#171717',15],lb:['#171717',8.5],ha:['#fff',13],far:['#999',8.5],px:['#cc1f1a',4],db:['#cc1f1a',4],dw:['#cc1f1a',7],ba:['#cc1f1a',22],bh:['#fff',27],mt:['#c4c4c4',2]};
   for(const n of new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+body(F,F.q.length-1)+'</svg>','image/svg+xml').querySelectorAll('path,circle')){
     if(n.tagName==='circle'){c.beginPath();c.arc(+n.getAttribute('cx'),+n.getAttribute('cy'),+n.getAttribute('r'),0,7);c.fillStyle='#171717';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();continue}
     const cl=(n.getAttribute('class')||n.parentNode.getAttribute('class')||'').split(' ').at(-1),v=st[cl];if(!v)continue;c.strokeStyle=v[0];c.lineWidth=v[1];c.stroke(new Path2D(n.getAttribute('d')))}
